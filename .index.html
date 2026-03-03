@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precificação Inteligente – Rafael Contador</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;--black:#0A0A0A;--dark:#111111;--dark2:#1A1A1A;--white:#F5F0E8;--red:#C0392B;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 20% 50%,#1a0f00 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,#1a0800 0%,transparent 50%),var(--black);}
+.spark{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:.6;}90%{opacity:.3;}100%{transform:translateY(-10vh) scale(1);opacity:0;}}
+section{position:relative;z-index:1;}.container{max-width:960px;margin:0 auto;padding:0 24px;}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,.12) 0%,transparent 70%);pointer-events:none;}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:2px;margin-bottom:32px;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,10vw,100px);font-weight:900;line-height:.95;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 40%,var(--gold-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.hero-subtitle{font-size:clamp(13px,2.5vw,18px);font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.hero-tagline{font-size:clamp(16px,3vw,22px);font-weight:400;line-height:1.5;color:var(--white);max-width:640px;margin:0 auto 48px;}
+.hero-tagline strong{color:var(--gold-light);font-weight:700;}
+.cta-primary{display:inline-block;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));color:var(--black);font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:18px 52px;border-radius:2px;text-decoration:none;box-shadow:0 0 40px rgba(201,168,76,.4),0 8px 32px rgba(0,0,0,.6);transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;}
+.cta-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 60px rgba(201,168,76,.6),0 16px 48px rgba(0,0,0,.6);}
+.price-hint{font-size:13px;color:rgba(201,168,76,.7);margin-top:16px;letter-spacing:1px;}
+#countdown-bar{background:linear-gradient(90deg,#0f0800,#1a1000,#0f0800);border-top:1px solid rgba(201,168,76,.3);border-bottom:1px solid rgba(201,168,76,.3);padding:20px 0;text-align:center;}
+.countdown-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600;}
+.countdown-grid{display:flex;justify-content:center;gap:8px;align-items:center;}
+.cd-unit{display:flex;flex-direction:column;align-items:center;}
+.cd-number{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,52px);font-weight:700;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;min-width:70px;text-align:center;}
+.cd-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.6);margin-top:4px;}
+.cd-sep{font-family:'Playfair Display',serif;font-size:40px;color:var(--gold-dark);margin-bottom:16px;}
+#info-strip{padding:64px 0;border-bottom:1px solid rgba(201,168,76,.15);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.15);}
+.info-item{background:var(--dark);padding:36px 28px;text-align:center;}
+.info-icon{font-size:28px;margin-bottom:12px;}
+.info-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600;}
+.info-value{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);}
+#speaker{padding:100px 0;}
+.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.4),transparent);max-width:60px;}
+.speaker-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+@media(max-width:700px){.speaker-grid{grid-template-columns:1fr;}.speaker-img-wrap{order:-1;}}
+.speaker-img-wrap{position:relative;border-radius:4px;overflow:hidden;}
+.speaker-img-wrap img{width:100%;display:block;}
+.gold-border-frame{position:absolute;inset:12px;border:1px solid rgba(201,168,76,.3);pointer-events:none;border-radius:2px;}
+.speaker-name{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);font-weight:900;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px;}
+.speaker-role{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.6);margin-bottom:28px;font-weight:600;}
+.speaker-bio{font-size:15px;line-height:1.8;color:rgba(245,240,232,.75);margin-bottom:28px;}
+.speaker-creds{display:flex;flex-direction:column;gap:10px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--white);}
+.cred-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+#content{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(201,168,76,.03),transparent);}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:900;text-align:center;margin-bottom:16px;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{text-align:center;font-size:15px;color:rgba(245,240,232,.6);margin-bottom:56px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6;}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:rgba(201,168,76,.1);}
+.topic-card{background:var(--dark2);padding:36px 28px;transition:background .3s;}
+.topic-card:hover{background:#1f1800;}
+.topic-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:rgba(201,168,76,.15);line-height:1;margin-bottom:16px;}
+.topic-title{font-size:15px;font-weight:700;color:var(--gold-light);margin-bottom:10px;}
+.topic-desc{font-size:13px;color:rgba(245,240,232,.55);line-height:1.7;}
+#for-whom{padding:100px 0;border-top:1px solid rgba(201,168,76,.1);}
+.whom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+.whom-card{border:1px solid rgba(201,168,76,.2);padding:32px 24px;border-radius:2px;text-align:center;transition:border-color .3s,transform .3s;}
+.whom-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.whom-icon{font-size:36px;margin-bottom:16px;}
+.whom-title{font-size:14px;font-weight:700;color:var(--gold-light);margin-bottom:8px;}
+.whom-desc{font-size:12px;color:rgba(245,240,232,.5);line-height:1.6;}
+#price{padding:100px 0;background:linear-gradient(135deg,#0d0900,#1a1000,#0d0900);border-top:1px solid rgba(201,168,76,.2);border-bottom:1px solid rgba(201,168,76,.2);text-align:center;}
+.price-box{border:1px solid rgba(201,168,76,.4);padding:56px 80px;border-radius:4px;position:relative;background:rgba(0,0,0,.4);max-width:500px;width:100%;display:inline-block;}
+.spots-badge{display:inline-block;background:var(--red);color:white;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:2px;margin-bottom:28px;}
+.price-from{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:8px;}
+.price-value{font-family:'Playfair Display',serif;font-size:80px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.price-currency{font-size:28px;vertical-align:super;margin-right:4px;}
+.price-includes{font-size:12px;color:rgba(245,240,232,.4);margin:20px 0 36px;line-height:1.8;}
+.price-includes span{color:rgba(201,168,76,.7);}
+.urgency-strip{background:var(--red);text-align:center;padding:16px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+footer{padding:60px 0;text-align:center;border-top:1px solid rgba(201,168,76,.15);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:24px;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;font-weight:900;letter-spacing:2px;}
+.footer-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.4);}
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;transition:background .3s;}
+nav.scrolled{background:rgba(10,10,10,.95);border-bottom:1px solid rgba(201,168,76,.2);backdrop-filter:blur(8px);}
+.nav-brand{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-cta{background:var(--gold);color:var(--black);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;border-radius:2px;text-decoration:none;transition:background .2s,transform .2s;}
+.nav-cta:hover{background:var(--gold-light);transform:scale(1.04);}
+@media(max-width:540px){.price-box{padding:36px 24px;}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<nav id="navbar">
+  <div class="nav-brand">RAFAEL CONTADOR</div>
+  <a class="nav-cta" href="#price">GARANTIR VAGA</a>
+</nav>
+<div class="urgency-strip" style="margin-top:0;position:relative;z-index:2;">
+  APENAS 15 VAGAS DISPONÍVEIS &mdash; EVENTO PRESENCIAL EXCLUSIVO
+</div>
+<section id="hero">
+  <div>
+    <div class="badge">Evento Presencial Exclusivo &middot; 27/03/2026</div>
+    <div class="hero-title">PRECIFICAÇÃO</div>
+    <div class="hero-subtitle">Inteligente</div>
+    <p class="hero-tagline">Pare de perder dinheiro por não saber formar preço.<br><strong>Ou você aprende a precificar, ou continua pagando para trabalhar.</strong></p>
+    <a class="cta-primary" href="#price">QUERO GARANTIR MINHA VAGA</a>
+    <p class="price-hint">R$ 99,00 &middot; Coffee Break Incluso &middot; 27 de Março &middot; 19h</p>
+  </div>
+</section>
+<section id="countdown-bar">
+  <div class="countdown-label">O evento começa em</div>
+  <div class="countdown-grid">
+    <div class="cd-unit"><span class="cd-number" id="cd-days">00</span><span class="cd-label">Dias</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><span class="cd-number" id="cd-hours">00</span><span class="cd-label">Horas</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><span class="cd-number" id="cd-mins">00</span><span class="cd-label">Minutos</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-unit"><span class="cd-number" id="cd-secs">00</span><span class="cd-label">Segundos</span></div>
+  </div>
+</section>
+<section id="info-strip">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-item reveal"><div class="info-icon">&#128197;</div><div class="info-title">Data</div><div class="info-value">27 de Março</div></div>
+      <div class="info-item reveal"><div class="info-icon">&#128342;</div><div class="info-title">Horário</div><div class="info-value">19h00</div></div>
+      <div class="info-item reveal"><div class="info-icon">&#128205;</div><div class="info-title">Local</div><div class="info-value">Escritório Manaim</div></div>
+      <div class="info-item reveal"><div class="info-icon">&#9749;</div><div class="info-title">Coffee Break</div><div class="info-value">Incluso</div></div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section id="speaker">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;margin-bottom:56px;">O Palestrante</div>
+    <div class="speaker-grid">
+      <div class="reveal">
+        <div class="speaker-name">Rafael<br>Quessa</div>
+        <div class="speaker-role">Contador &middot; Especialista em Precificação</div>
+        <p class="speaker-bio">Contador com anos de experiência ajudando empresas e profissionais a descobrirem o preço real dos seus serviços e produtos. Rafael Quessa transforma números em estratégia — e estratégia em lucro.</p>
+        <div class="speaker-creds">
+          <div class="cred"><div class="cred-dot"></div>Especialista em formação de preços</div>
+          <div class="cred"><div class="cred-dot"></div>Escritório de Contabilidade Manaim</div>
+          <div class="cred"><div class="cred-dot"></div>Palestrante e educador financeiro</div>
+          <div class="cred"><div class="cred-dot"></div>Referência em gestão de custos</div>
+        </div>
+      </div>
+      <div class="speaker-img-wrap reveal">
+        <img id="speakerImg" alt="Rafael Quessa" style="width:100%;display:block;min-height:300px;background:#1a1000;">
+        <div class="gold-border-frame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section id="content">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">O que você vai aprender</div>
+    <h2 class="section-title reveal">Conteúdo da Palestra</h2>
+    <p class="section-sub reveal">Uma noite que pode mudar completamente a saúde financeira do seu negócio.</p>
+    <div class="topics-grid">
+      <div class="topic-card reveal"><div class="topic-num">01</div><div class="topic-title">Por que seu preço está errado</div><div class="topic-desc">Os erros mais comuns que fazem empreendedores trabalharem no prejuízo sem perceber.</div></div>
+      <div class="topic-card reveal"><div class="topic-num">02</div><div class="topic-title">Estrutura de Custos Real</div><div class="topic-desc">Como mapear todos os seus custos fixos, variáveis e ocultos para não deixar dinheiro na mesa.</div></div>
+      <div class="topic-card reveal"><div class="topic-num">03</div><div class="topic-title">Margem de Lucro Saudável</div><div class="topic-desc">Entenda o que é margem de contribuição e como definir uma meta de lucro realista e sustentável.</div></div>
+      <div class="topic-card reveal"><div class="topic-num">04</div><div class="topic-title">Precificação por Valor</div><div class="topic-desc">Como cobrar pelo valor que você entrega ao cliente, não apenas pelo custo do serviço.</div></div>
+      <div class="topic-card reveal"><div class="topic-num">05</div><div class="topic-title">Tabela de Preços Profissional</div><div class="topic-desc">Aprenda a montar uma tabela de preços que transmite autoridade e justifica o seu valor.</div></div>
+      <div class="topic-card reveal"><div class="topic-num">06</div><div class="topic-title">Aplicação Prática</div><div class="topic-desc">Exercícios para você sair da palestra já sabendo precificar o seu negócio corretamente.</div></div>
+    </div>
+  </div>
+</section>
+<section id="for-whom">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Para quem é</div>
+    <h2 class="section-title reveal">Este evento é para você?</h2>
+    <p class="section-sub reveal">Se você se identifica com algum destes perfis, você precisa estar nesta palestra.</p>
+    <div class="whom-grid">
+      <div class="whom-card reveal"><div class="whom-icon">&#127978;</div><div class="whom-title">Pequenos Empresários</div><div class="whom-desc">Que sentem que trabalham muito e lucram pouco.</div></div>
+      <div class="whom-card reveal"><div class="whom-icon">&#128188;</div><div class="whom-title">Prestadores de Serviço</div><div class="whom-desc">Que têm dificuldade em cobrar o valor justo pelo trabalho.</div></div>
+      <div class="whom-card reveal"><div class="whom-icon">&#128717;</div><div class="whom-title">Comerciantes</div><div class="whom-desc">Que não sabem se estão vendendo com lucro ou prejuízo.</div></div>
+      <div class="whom-card reveal"><div class="whom-icon">&#128640;</div><div class="whom-title">Empreendedores</div><div class="whom-desc">Que querem escalar o negócio com base financeira sólida.</div></div>
+    </div>
+  </div>
+</section>
+<div class="gold-divider"></div>
+<section id="price">
+  <div class="container" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Investimento</div>
+    <h2 class="section-title reveal">Garanta sua Vaga Agora</h2>
+    <p class="section-sub reveal">Não perca a oportunidade de transformar a precificação do seu negócio.</p>
+    <div style="display:flex;justify-content:center;">
+      <div class="price-box reveal">
+        <div class="spots-badge">Apenas 15 Vagas</div>
+        <div class="price-from">Investimento único</div>
+        <div class="price-value"><span class="price-currency">R$</span>99</div>
+        <div class="price-includes">
+          <span>Palestra completa de precificação</span><br>
+          <span>Coffee Break incluso</span><br>
+          <span>Material de apoio</span><br>
+          <span>27/03/2026 &middot; 19h &middot; Escritório Manaim</span>
+        </div>
+        <a class="cta-primary" href="https://www.sympla.com.br/evento/precificaCAo-inteligente--pare-de-trabalhar-muito-e-lucre-certo/3325555" target="_blank" style="display:block;text-align:center;text-decoration:none;">
+          QUERO GARANTIR MINHA VAGA
+        </a>
+        <a href="https://wa.me/5592993843823" target="_blank" style="display:block;text-align:center;text-decoration:none;margin-top:16px;background:transparent;border:2px solid #25D366;color:#25D366;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:14px 32px;border-radius:2px;transition:all .2s;" onmouseover="this.style.background='#25D366';this.style.color='#000'" onmouseout="this.style.background='transparent';this.style.color='#25D366'">
+          &#128172; FALAR COM RAFAEL NO WHATSAPP
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-logo">RAFAEL CONTADOR</div>
+    <div class="footer-sub">Precificação Inteligente &middot; 2026</div>
+  </div>
+</footer>
+<script>
+var c=document.getElementById('particles');
+for(var i=0;i<40;i++){var s=document.createElement('div');s.className='spark';var sz=Math.random()*3+1;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(Math.random()*12+8)+'s';s.style.animationDelay=(Math.random()*10)+'s';c.appendChild(s);}
+function upCD(){var t=new Date('2026-03-27T19:00:00').getTime(),d=t-Date.now();if(d<=0)return;document.getElementById('cd-days').textContent=String(Math.floor(d/864e5)).padStart(2,'0');document.getElementById('cd-hours').textContent=String(Math.floor((d%864e5)/36e5)).padStart(2,'0');document.getElementById('cd-mins').textContent=String(Math.floor((d%36e5)/6e4)).padStart(2,'0');document.getElementById('cd-secs').textContent=String(Math.floor((d%6e4)/1e3)).padStart(2,'0');}
+upCD();setInterval(upCD,1000);
+window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>
